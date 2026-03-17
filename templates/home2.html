@@ -5,585 +5,784 @@
 
 {% block extra_css %}
 <style>
-  /* Text Reveal Styles */
-  .reveal-text {
-    overflow: hidden;
-    perspective: 1000px;
-  }
-
-  .char {
-    display: inline-block;
-    will-change: transform;
-  }
-
-  /* Magnetic Button Support */
-  .magnetic-btn {
-    display: inline-block;
-    transition: transform 0.1s;
-  }
-
-  /* Hero Section Overrides */
+  /* Luminous Depth Hero Redesign */
   .hero-section {
     min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
+    background: transparent;
   }
 
-  .hero-bg {
+  .hero-luminous-bg {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    filter: brightness(0.4);
-    clip-path: circle(0% at 50% 50%);
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(200, 210, 220, 0.25) 0%, transparent 50%),
+      #f4f4f6;
+    z-index: 0;
   }
 
-  .hero-title {
-    font-size: clamp(5rem, 18vw, 15rem);
-    font-weight: 900;
-    line-height: 0.8;
+  .hero-title-reveal {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 7vw, 7rem);
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    color: #111;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 10;
     margin-bottom: 2rem;
-    letter-spacing: -0.06em;
-    perspective: 2000px;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
-    color: transparent;
-    transition: all 0.5s ease;
+    line-height: 1.1;
+    text-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
   }
 
-  .hero-title .kinetic-word span {
+  .hero-title-reveal::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 60%);
+    z-index: -1;
+    filter: blur(20px);
+    pointer-events: none;
+    animation: ambient-pulse 4s infinite alternate ease-in-out;
+  }
+
+  @keyframes ambient-pulse {
+    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  }
+
+  .hero-title-reveal span {
     display: inline-block;
-    color: white;
-    -webkit-text-stroke: 0;
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+    filter: blur(20px);
+    transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1);
   }
 
-  /* God-Tier Gradient Text */
-  .text-luxury {
-    background: linear-gradient(135deg, #fff 30%, var(--salwa-gold) 100%);
+  .hero-tagline {
+    font-size: 0.75rem;
+    letter-spacing: 1.4em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.3);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Concept Transition Section */
+  .transition-section {
+    padding: 8rem 0;
+    background: linear-gradient(to bottom, #f4f4f6, #efeff1);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.04) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* -------------------------------------------
+     LIVING ATMOSPHERIC SIGNATURE MOTION SYSTEM
+     ------------------------------------------- */
+
+  /* 1. Floating Light Halos Behind Hero Title */
+  .hero-title-reveal {
+    position: relative;
+    z-index: 10;
+  }
+  
+  .title-halo-1 {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(212, 140, 30, 0.5) 0%, transparent 70%);
+    z-index: -1;
+    animation: halo-float 8s infinite alternate ease-in-out;
+    pointer-events: none;
+    mix-blend-mode: color-burn;
+  }
+  
+  .title-halo-2 {
+    position: absolute;
+    top: 40%; left: 55%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(100, 120, 150, 0.3) 0%, transparent 70%);
+    z-index: -1;
+    animation: halo-float 10s infinite alternate-reverse ease-in-out;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  
+  @keyframes halo-float {
+    0% { transform: translate(-55%, -45%) scale(0.9); opacity: 0.7; }
+    100% { transform: translate(-45%, -55%) scale(1.1); opacity: 1; }
+  }
+
+  /* 2 & 4. Hovering Glass Orbs & Parallax Depth */
+  .living-atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  
+  .orb-far {
+    position: absolute;
+    top: 15%; left: 10%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(130, 150, 180, 0.4), transparent 60%);
+    animation: float-slow 20s infinite alternate ease-in-out;
+    mix-blend-mode: multiply;
+  }
+  
+  .orb-mid {
+    position: absolute;
+    bottom: 5%; right: 5%;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 70% 30%, rgba(212, 160, 55, 0.4), transparent 60%);
+    animation: float-slow 15s infinite alternate-reverse ease-in-out;
+    mix-blend-mode: color-burn;
+  }
+  
+  .orb-near {
+    position: absolute;
+    top: 35%; left: 70%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.9), rgba(200, 210, 220, 0.6) 80%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: inset 0 0 30px rgba(255,255,255,1), 0 30px 60px rgba(0,0,0,0.15);
+    animation: float-orb-near 12s infinite alternate ease-in-out;
+    z-index: 5;
+  }
+  
+  @keyframes float-orb-near {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-50px, -60px) scale(1.1); }
+  }
+  
+  @media (max-width: 768px) {
+    .living-atmosphere, .title-halo-1, .title-halo-2 {
+      display: none !important;
+    }
+  }
+  
+  @keyframes float-slow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, -50px) scale(1.05); }
+  }
+
+  /* 3. Premium Shimmer Pass */
+  .shimmer-surface {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shimmer-surface::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -200%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.5), transparent);
+    transform: skewX(-25deg);
+    animation: shimmer-pass 7s infinite cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: none;
+    z-index: 20;
+    mix-blend-mode: overlay;
+  }
+  
+  @keyframes shimmer-pass {
+    0%, 70% { left: -200%; }
+    100% { left: 200%; }
+  }
+
+  /* 5. Soft Aura Pulse / Breathing Light */
+  .aura-pulse {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 150, 40, 0.25) 0%, transparent 70%);
+    opacity: 0.9;
+    animation: breathing-aura 8s infinite alternate ease-in-out;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  
+  @keyframes breathing-aura {
+    0% { opacity: 0.4; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1.05); }
+  }
+
+  /* 6. Subtle Luxury Particle Dust */
+  .luxury-dust {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(rgba(100, 100, 100, 0.8) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(212, 175, 55, 0.5) 1px, transparent 1px);
+    background-size: 90px 90px, 130px 130px;
+    background-position: 0 0, 45px 45px;
+    opacity: 0.7;
+    animation: dust-drift 40s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  @keyframes dust-drift {
+    0% { background-position: 0 0; }
+    100% { background-position: 800px -800px; }
+  }
+
+  /* Liquid Light Wave Transition System */
+  .liquid-sweep {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.3) 30%, 
+      rgba(255, 255, 255, 0.9) 50%, 
+      rgba(212, 175, 55, 0.4) 70%, 
+      transparent 100%);
+    filter: blur(25px);
+    pointer-events: none;
+    z-index: 50;
+    mix-blend-mode: overlay;
+    transform: translateX(-150%) skewX(-25deg);
+    will-change: transform;
+  }
+
+  .transition-content {
+    max-width: 700px;
+    padding: 0 2.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .gesture-line {
+    width: 1px;
+    height: 100px;
+    background: linear-gradient(to bottom, var(--salwa-gold), transparent);
+    margin-bottom: 4rem;
+  }
+
+  /* Luminous Depth Divisions Update */
+  .divisions-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10rem 2.5rem;
+    background: transparent;
+    position: relative;
+    z-index: 10;
+  }
+
+  .divisions-header {
+    margin-bottom: 6rem;
+    text-align: center;
+  }
+
+  .division-grid-new {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .division-card-new {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03); /* subtle glass */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    height: 440px;
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .division-card-new::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Cinematic Hover */
+  .division-card-new:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Premium Shimmer Pass inside card */
+  .card-hover-sweep {
+    position: absolute;
+    top: 0; left: -150%; width: 150%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(255,255,255,0.6), transparent);
+    transform: skewX(-25deg);
+    transition: left 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 20;
+    pointer-events: none;
+    filter: blur(15px);
+    mix-blend-mode: overlay;
+  }
+  .division-card-new:hover .card-hover-sweep { left: 150%; }
+
+  /* Background image / world */
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.6;
+    transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+    filter: saturate(0.9) contrast(1.1);
+  }
+  .division-card-new:hover .card-bg {
+    opacity: 0.9;
+    transform: scale(1.08); /* Zoom in gracefully */
+    filter: saturate(1.1) contrast(1.1);
+  }
+  
+  /* Mood Overlays per Division */
+  .mood-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transition: opacity 1s ease;
+  }
+  
+  .card-studio .mood-overlay { background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(200,210,225,0.2) 100%); mix-blend-mode: multiply; }
+  .card-perfumes .mood-overlay { background: linear-gradient(to top, rgba(30,15,0,0.9) 0%, rgba(212,175,55,0.3) 100%); mix-blend-mode: multiply; }
+  .card-cafe .mood-overlay { background: linear-gradient(to top, rgba(25,15,5,0.9) 0%, rgba(245,235,220,0.3) 100%); mix-blend-mode: multiply; }
+  .card-electricals .mood-overlay { background: linear-gradient(to top, rgba(0,10,30,0.95) 0%, rgba(180,220,255,0.2) 100%); mix-blend-mode: multiply; }
+  .card-bookshop .mood-overlay { 
+      background: linear-gradient(to top, rgba(15,10,5,0.95) 0%, rgba(220,200,180,0.2) 100%); 
+      box-shadow: inset 0 -100px 100px rgba(0,0,0,0.8);
+  }
+
+  /* Content */
+  .content-new {
+    padding: 2.2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    position: relative;
+    z-index: 5;
+    background: transparent;
+    justify-content: flex-end;
+  }
+
+  .division-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.2em;
+    text-shadow: 0 4px 25px rgba(0,0,0,0.6);
+    transition: color 0.5s ease;
+  }
+
+  .division-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    opacity: 0.9;
+    max-width: 95%;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    transition: opacity 0.5s ease;
+  }
+
+  .link-arrow-new {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .division-card-new:hover .link-arrow-new {
+    gap: 1.5rem;
+    color: #fff;
+  }
+
+  .luxury-btn {
+    background: #111;
+    border: 1px solid #111;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1.4rem 3.5rem;
+    border-radius: 0;
+    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .luxury-btn:hover {
+    background: transparent;
+    color: #111;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-luxury-new {
+    background: linear-gradient(135deg, #111 0%, var(--salwa-gold) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  /* Liquid Displacement Overlays */
-  .liquid-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: #000;
-    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-    pointer-events: none;
-    filter: url(#liquid-filter);
-  }
-
-  /* Glass Slider Effect */
-  .glass-slider {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(40px);
-    z-index: 50;
-    transform: translateX(-100%);
-    pointer-events: none;
-  }
-
-  /* Career Section Styles */
-  .career-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 30px;
-    padding: 3rem;
-    transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .career-card::before {
+  .luxury-btn::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
-    transform: translateX(-100%);
-    transition: transform 0.8s ease;
-  }
-
-  .career-card:hover::before {
-    transform: translateX(100%);
-  }
-
-  .career-card:hover {
-    border-color: var(--salwa-gold);
-    transform: translateY(-10px) scale(1.02);
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .hero-subtitle {
-    font-size: 1.2rem;
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: var(--salwa-gold);
-    margin-bottom: 2rem;
-  }
-
-  .division-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 24px;
-    padding: clamp(1.25rem, 4vw, 3.5rem);
-    transition: border-color 0.4s ease;
-    position: relative;
-    overflow: hidden;
-    height: auto;
-    min-height: 320px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
-  .division-card:hover {
-    border-color: var(--salwa-gold);
-  }
-
-  .division-card h3 {
-    font-size: clamp(1.4rem, 3.2vw, 2.2rem);
-    margin-bottom: 1.2rem;
-    font-weight: 600;
-    z-index: 2;
-  }
-
-  .division-card p {
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    z-index: 2;
-  }
-
-  .division-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
-    opacity: 0.15;
-    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
-    transform: scale(1.1);
-  }
-
-  .division-card:hover .division-bg {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-
-  .scroll-indicator {
-    position: absolute;
-    bottom: 3rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    opacity: 0.6;
-  }
-
-  .luxury-btn {
-    background: var(--salwa-gold);
-    color: #000;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 1.2rem 2.5rem;
-    border-radius: 99px;
-    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-    display: inline-block;
-    text-align: center;
+    inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: -1;
   }
 
   .luxury-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-    filter: brightness(1.1);
+    color: #000;
+    border-color: #fff;
   }
 
-  .glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  .luxury-btn:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  @media (max-width: 640px) {
-    .hero-subtitle {
-      letter-spacing: 0.35em;
-      font-size: 0.95rem;
+  .scroll-line-indicator {
+    position: absolute;
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  .scroll-line-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--salwa-gold);
+    transform: translateY(-100%);
+    animation: scroll-indicator 2.5s infinite cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  @keyframes scroll-indicator {
+    0% {
+      transform: translateY(-100%);
     }
 
-    .scroll-indicator {
-      bottom: 1.5rem;
+    100% {
+      transform: translateY(100%);
     }
+  }
+
+  .kinetic-word {
+    overflow: hidden;
+    display: inline-block;
+  }
+
+  .kinetic-word span {
+    display: inline-block;
+    transform: translateY(100%);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .depth-tag {
+    position: absolute;
+    font-size: 0.5rem;
+    color: rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    pointer-events: none;
   }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="liquid-overlay" id="displacement-wipe"></div>
-<div class="glass-slider"></div>
-
-<section class="hero-section min-h-screen flex items-center justify-center relative overflow-hidden">
-  <div class="hero-distort absolute inset-0 z-0"></div>
-  <video autoplay muted loop playsinline preload="metadata" class="hero-bg hero-bg-parallax"
-    poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80">
-    <source src="{% static 'videos/hero_bg.mp4' %}" type="video/mp4">
-  </video>
-  <!-- God-Tier Fallback Image if Video/Source fails -->
-  <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80"
-    alt="Salwa Hero Fallback" class="hero-bg hero-bg-parallax" style="z-index: -2">
-  <div class="hero-overlay absolute inset-0 bg-black/50"></div>
-
-  <div class="hero-content px-4 text-center">
-    <div class="reveal-text mb-6">
-      <p class="hero-subtitle !mb-0 opacity-0 entrance-up tracking-[1em] text-xs">PHASE 03 // BEYOND REALITY</p>
+  <section class="hero-section shimmer-surface">
+    <div class="hero-luminous-bg"></div>
+    
+    <!-- LIVING ATMOSPHERIC LAYERS -->
+    <div class="living-atmosphere" id="hero-atmosphere">
+       <div class="aura-pulse"></div>
+       <div class="orb-far layer-1"></div>
+       <div class="orb-mid layer-2"></div>
+       <div class="orb-near layer-3"></div>
+       <div class="luxury-dust"></div>
     </div>
-    <h1 class="hero-title text-white">
-      <span class="block kinetic-word overflow-hidden"><span
-          class="block translate-y-full opacity-0">SALWA</span></span>
-      <span class="block kinetic-word overflow-hidden text-luxury"><span
-          class="block translate-y-full opacity-0">GROUP</span></span>
-    </h1>
-    <div class="mt-16 opacity-0 entrance-up flex flex-col items-center gap-6" style="transition-delay: 1.2s">
-      <a href="#divisions" class="luxury-btn !px-16 !py-8 !text-sm !tracking-[0.8em]">INITIATE PROTOCOL</a>
-      <div class="flex items-center gap-4 text-[0.6rem] uppercase tracking-[0.4em] opacity-30">
-        <span>Dubai</span>
-        <span class="w-1 h-1 bg-white rounded-full"></span>
-        <span>Abu Dhabi</span>
-        <span class="w-1 h-1 bg-white rounded-full"></span>
-        <span>Global</span>
+    
+    <div class="hero-content relative z-10 text-center">
+      <h1 class="hero-title-reveal" id="flagship-title">
+        <div class="title-halo-1"></div>
+        <div class="title-halo-2"></div>
+        <span>S</span><span>A</span><span>L</span><span>W</span><span>A</span>&nbsp;<span>U</span><span>A</span><span>E</span>
+      </h1>
+      <div class="hero-tagline" id="flagship-tagline">FEEL THE REALITY // EST. 2026</div>
+      <div class="mt-16 opacity-0 flagship-btn">
+        <a href="#divisions" class="luxury-btn shimmer-surface">Enter Flagship</a>
       </div>
     </div>
-  </div>
-
-  <div class="scroll-indicator animate-bounce">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-    </svg>
-  </div>
-</section>
-
-<section id="divisions" class="py-20 sm:py-28 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 relative">
-  <div class="mb-16">
-    <h2 class="text-4xl font-bold mb-4 brand-font">OUR <span style="color: var(--salwa-gold)">DIVISIONS</span></h2>
-    <div class="w-20 h-1 bg-gold"></div>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    <!-- Salwa Studio -->
-    <a href="{% url 'business' 'studio' %}" class="division-card">
-      <img src="{% static 'logos/salwastudio.jpeg' %}" alt="Salwa Studio" class="division-bg">
-      <div class="division-card-content">
-        <h3 class="brand-font">Salwa Studio</h3>
-        <p>Advanced creative intelligence and design thinking.</p>
-      </div>
-    </a>
-
-    <!-- Salwa Cafe -->
-    <a href="{% url 'business' 'cafe' %}" class="division-card">
-      <img src="{% static 'logos/salwacafe.jpeg' %}" alt="Salwa Cafe" class="division-bg">
-      <div class="division-card-content">
-        <h3 class="brand-font">Salwa Cafe</h3>
-        <p>A curated sanctuary where luxury gastronomy meets social intelligence.</p>
-      </div>
-    </a>
-
-    <!-- Salwa Bookshop -->
-    <a href="{% url 'business' 'bookshop' %}" class="division-card">
-      <img src="{% static 'logos/salwabookshop.jpeg' %}" alt="Salwa Bookshop" class="division-bg">
-      <div class="division-card-content">
-        <h3 class="brand-font">Salwa Bookshop</h3>
-        <p>A repository of knowledge for the next era. Curating minds.</p>
-      </div>
-    </a>
-
-    <!-- Salwa Perfumes -->
-    <a href="{% url 'business' 'perfumes' %}" class="division-card">
-      <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
-        alt="Salwa Perfumes" class="division-bg">
-      <div class="division-card-content">
-        <h3 class="brand-font">Salwa Perfumes</h3>
-        <p>Rare olfactory narratives that redefine boundaries.</p>
-      </div>
-    </a>
-
-    <!-- Salwa Electricals -->
-    <a href="{% url 'business' 'electricals' %}" class="division-card">
-      <img src="{% static 'logos/salwaelectricals.jpeg' %}" alt="Salwa Electricals" class="division-bg">
-      <div class="division-card-content">
-        <h3 class="brand-font">Salwa Electricals</h3>
-        <p>Intelligent power solutions for an interconnected future.</p>
-      </div>
-    </a>
-  </div>
-</section>
-
-<!-- NEW: Careers Teaser Section -->
-<section class="py-20 sm:py-28 md:py-40 bg-black relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-      <div class="scroll-reveal">
-        <p class="gold tracking-[0.5em] text-xs uppercase mb-4">The Future is Salwa</p>
-        <h2 class="text-5xl md:text-7xl font-bold mb-8 brand-font leading-tight">JOIN THE<br><span
-            style="color: var(--salwa-gold)">EVOLUTION</span></h2>
-        <p class="text-gray-400 text-lg mb-12 leading-relaxed max-w-lg">
-          We don't just hire employees; we recruit visionaries ready to define the future of UAE's creative and
-          industrial landscape.
-        </p>
-        <a href="{% url 'careers' %}" class="luxury-btn !px-16">View Vacancies</a>
-      </div>
-      <div class="grid grid-cols-2 gap-6">
-        <div class="career-card mt-12 hover-tilt">
-          <div class="text-gold text-sm mb-4">01</div>
-          <h4 class="text-xl font-bold mb-2">Creatives</h4>
-          <p class="text-xs text-gray-500">Studios & Design Intelligence</p>
-        </div>
-        <div class="career-card hover-tilt">
-          <div class="text-gold text-sm mb-4">02</div>
-          <h4 class="text-xl font-bold mb-2">Artisans</h4>
-          <p class="text-xs text-gray-500">Culinary & Olfactory Crafts</p>
-        </div>
-        <div class="career-card mt-12 hover-tilt">
-          <div class="text-gold text-sm mb-4">03</div>
-          <h4 class="text-xl font-bold mb-2">Strategists</h4>
-          <p class="text-xs text-gray-500">Operations & Growth</p>
-        </div>
-        <div class="career-card hover-tilt">
-          <div class="text-gold text-sm mb-4">04</div>
-          <h4 class="text-xl font-bold mb-2">Engineers</h4>
-          <p class="text-xs text-gray-500">Infrastructure & Energy</p>
-        </div>
-      </div>
+    
+    <div class="scroll-line-indicator !bg-black/5">
+      <div class="scroll-line-inner"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="py-20 sm:py-28 md:py-32 bg-black/50 backdrop-blur-md relative overflow-hidden border-t border-white/5">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="mb-16">
-      <h2 class="text-4xl font-bold mb-4 brand-font">CURATED <span style="color: var(--salwa-gold)">KNOWLEDGE</span>
-      </h2>
-      <div class="w-20 h-1 bg-gold"></div>
+  <!-- Concept Transition Section -->
+  <section class="transition-section">
+    <div class="concept-glow"></div>
+    <div class="gesture-line"></div>
+    <div class="transition-content">
+      <span class="text-[0.7rem] tracking-[0.6em] text-gold uppercase font-bold block mb-8" style="color: var(--salwa-gold)">Concept // Identity</span>
+      <h2 class="brand-font text-5xl md:text-6xl text-black mb-10 leading-tight">Elevating standard into <span class="italic text-luxury-new">extraordinary.</span></h2>
+      <p class="text-black/40 text-lg leading-relaxed tracking-wider font-light">A symphony of business, art, and infrastructure. We don't just build; we engineer the perception of reality in a world defined by light.</p>
+    </div>
+  </section>
+
+  <!-- Luminous Divisions Section -->
+  <section id="divisions" class="divisions-container">
+    <div class="divisions-header">
+      <span class="text-gold tracking-[1em] text-[0.7rem] uppercase font-bold mb-6 block" style="color: var(--salwa-gold)">Ecosystem</span>
+      <h2 class="text-5xl md:text-7xl brand-font text-black">DIVISIONS</h2>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <!-- Book 5 -->
-      <div class="glass p-6 rounded-[1.5rem] group hover:border-gold/40 transition-all duration-500">
-        <div class="aspect-[3/4] rounded-[1rem] overflow-hidden mb-6 relative">
-          <img src="{% static 'books/jessica-fadel-qXuMWgoga6Q-unsplash.jpg' %}" alt="Minimalism"
-            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60">
-          </div>
+    <div class="division-grid-new">
+      <!-- Studio -->
+      <a href="{% url 'business' 'studio' %}" class="division-card-new card-studio">
+        <img src="{% static 'logos/salwastudio.jpeg' %}" alt="Salwa Studio" class="card-bg">
+        <div class="mood-overlay"></div>
+        <div class="card-hover-sweep"></div>
+        <div class="content-new">
+          <h3 class="division-name">STUDIO</h3>
+          <p class="division-desc">Engineering digital legacies through advanced design intelligence.</p>
+          <div class="link-arrow-new">Enter Portal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
         </div>
-        <h6 class="brand text-xl mb-1 group-hover:gold transition-colors">Essence of Luxury</h6>
-        <p class="text-gray-500 text-xs uppercase tracking-widest mb-4">J. Fadel • Curated</p>
-        <a href="{% url 'business' 'bookshop' %}" class="luxury-btn w-full !rounded-xl">Acquire Knowledge</a>
-      </div>
+      </a>
 
-      <!-- Book 6 -->
-      <div class="glass p-6 rounded-[1.5rem] group hover:border-gold/40 transition-all duration-500">
-        <div class="aspect-[3/4] rounded-[1rem] overflow-hidden mb-6 relative">
-          <img src="{% static 'books/sincerely-media-CXYPfveiuis-unsplash.jpg' %}" alt="Media Theory"
-            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60">
-          </div>
+      <!-- Perfumes -->
+      <a href="{% url 'business' 'perfumes' %}" class="division-card-new card-perfumes">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1200&q=80" alt="Salwa Perfumes" class="card-bg">
+        <div class="mood-overlay"></div>
+        <div class="card-hover-sweep"></div>
+        <div class="content-new">
+          <h3 class="division-name">PERFUMES</h3>
+          <p class="division-desc">Crafting scented identities from rare essences and auras.</p>
+          <div class="link-arrow-new">Enter Portal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
         </div>
-        <h6 class="brand text-xl mb-1 group-hover:gold transition-colors">Narrative Structures</h6>
-        <p class="text-gray-500 text-xs uppercase tracking-widest mb-4">Sincerely Media • Vol 04</p>
-        <button class="luxury-btn w-full !rounded-xl">Acquire Knowledge</button>
-      </div>
+      </a>
 
-      <!-- Book 7 -->
-      <div class="glass p-6 rounded-[1.5rem] group hover:border-gold/40 transition-all duration-500">
-        <div class="aspect-[3/4] rounded-[1rem] overflow-hidden mb-6 relative">
-          <img src="{% static 'books/toa-heftiba-ip9R11FMbV8-unsplash.jpg' %}" alt="Philosophy"
-            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60">
-          </div>
+      <!-- Cafe -->
+      <a href="{% url 'business' 'cafe' %}" class="division-card-new card-cafe">
+        <img src="{% static 'logos/salwacafe.jpeg' %}" alt="Salwa Cafe" class="card-bg">
+        <div class="mood-overlay"></div>
+        <div class="card-hover-sweep"></div>
+        <div class="content-new">
+          <h3 class="division-name">CAFE</h3>
+          <p class="division-desc">Future gastronomy meeting advanced social intelligence.</p>
+          <div class="link-arrow-new">Enter Portal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
         </div>
-        <h6 class="brand text-xl mb-1 group-hover:gold transition-colors">Beyond the Binary</h6>
-        <p class="text-gray-500 text-xs uppercase tracking-widest mb-4">T. Heftiba • Theory</p>
-        <button class="luxury-btn w-full !rounded-xl">Acquire Knowledge</button>
-      </div>
+      </a>
 
-      <!-- Book 8 -->
-      <div class="glass p-6 rounded-[1.5rem] group hover:border-gold/40 transition-all duration-500">
-        <div class="aspect-[3/4] rounded-[1rem] overflow-hidden mb-6 relative">
-          <img src="{% static 'books/zoe-1nYWu8_s3dE-unsplash.jpg' %}" alt="Photography"
-            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60">
-          </div>
+      <!-- Electricals -->
+      <a href="{% url 'business' 'electricals' %}" class="division-card-new card-electricals">
+        <img src="{% static 'logos/salwaelectricals.jpeg' %}" alt="Salwa Electricals" class="card-bg">
+        <div class="mood-overlay"></div>
+        <div class="card-hover-sweep"></div>
+        <div class="content-new">
+          <h3 class="division-name">ELECTRICALS</h3>
+          <p class="division-desc">Powering the infrastructure of tomorrow with intelligent design.</p>
+          <div class="link-arrow-new">Enter Portal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
         </div>
-        <h6 class="brand text-xl mb-1 group-hover:gold transition-colors">Visual Lexicon</h6>
-        <p class="text-gray-500 text-xs uppercase tracking-widest mb-4">Zoe • Masterpiece</p>
-        <a href="{% url 'business' 'bookshop' %}" class="luxury-btn w-full !rounded-xl">Acquire Knowledge</a>
-      </div>
+      </a>
+
+      <!-- Bookshop -->
+      <a href="{% url 'business' 'bookshop' %}" class="division-card-new card-bookshop">
+        <img src="{% static 'logos/salwabookshop.jpeg' %}" alt="Salwa Bookshop" class="card-bg">
+        <div class="mood-overlay"></div>
+        <div class="card-hover-sweep"></div>
+        <div class="content-new">
+          <h3 class="division-name">BOOKS</h3>
+          <p class="division-desc">Curating a repository of wisdom for the visionaries.</p>
+          <div class="link-arrow-new">Enter Portal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+        </div>
+      </a>
     </div>
-  </div>
-</section>
-
-<!-- RESTORED: Portfolio Modal (Accidentally removed) -->
-<div id="portfolioModal"
-  class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/95 backdrop-blur-3xl opacity-0 transition-opacity duration-500 p-2 sm:p-4">
-  <div class="absolute top-4 right-4 flex items-center gap-4 z-[110]">
-    <button type="button" id="closePortfolio"
-      class="viewer-close text-white text-4xl hover:text-gold transition-colors">✕</button>
-  </div>
-  <div class="relative w-full max-w-[95vw] h-[85dvh] rounded-xl overflow-hidden border border-gold/40 shadow-2xl">
-    <img src="{% static 'studio/studio.jpg.jpeg' %}" alt="Portfolio Full" class="w-full h-full object-contain">
-  </div>
-</div>
-
+  </section>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-  // Advanced Animation Utilities
-  const ScrambleText = {
-    chars: 'ABCDEFHIJKLMNOPQRSTUVWXYZ1234567890@#$%&',
-    scramble(el, text, duration = 1.5) {
-      let iteration = 0;
-      const interval = setInterval(() => {
-        el.innerText = text.split("").map((letter, index) => {
-          if (index < iteration) return text[index];
-          return this.chars[Math.floor(Math.random() * this.chars.length)];
-        }).join("");
-
-        if (iteration >= text.length) clearInterval(interval);
-        iteration += text.length / (duration * 60);
-      }, 30);
-    }
-  };
-
   document.addEventListener('DOMContentLoaded', () => {
-    // 0. Reality Distortion Entrance (Liquid Wipe)
-    const godTl = gsap.timeline();
-
-    // Initial Liquid Wipe
-    godTl.to("#displacement-wipe", {
-      clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-      duration: 1.5,
-      ease: "power4.inOut"
-    })
-      .to("#displacement-wipe", {
-        clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-        duration: 1.5,
-        ease: "power4.inOut"
-      })
-      // Liquid Mask Reveal for Hero BG
-      .to(".hero-bg", {
-        clipPath: "circle(100% at 50% 50%)",
-        duration: 2.5,
-        ease: "expo.inOut"
-      }, "-=1")
-      // Kinetic Typography Stagger
-      .to(".kinetic-word span", {
-        y: 0,
+    const flagshipTitle = document.getElementById('flagship-title');
+    const flagshipTagline = document.getElementById('flagship-tagline');
+    
+    // Flagship reveal timeline
+    const heroTl = gsap.timeline({ delay: 1.2 });
+    
+    if (flagshipTitle) {
+      const letters = flagshipTitle.querySelectorAll('span');
+      heroTl.to(letters, {
         opacity: 1,
-        duration: 1.8,
-        stagger: 0.3,
-        ease: "expo.out"
-      }, "-=1.5")
-      .to(".entrance-up", {
         y: 0,
-        opacity: 1,
-        duration: 1.5,
-        stagger: 0.2,
+        scale: 1,
+        filter: 'blur(0px)',
+        duration: 2,
+        stagger: 0.1,
         ease: "expo.out"
-      }, "-=1");
-
-    // 1. Liquid Transition Shaders (SVG Displacement)
-    gsap.utils.toArray('section').forEach((section, i) => {
-      if (i === 0) return;
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 90%",
-        onEnter: () => {
-          gsap.timeline()
-            .to("#displacement-wipe", { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", duration: 0.6, ease: "power2.inOut" })
-            .to("#displacement-wipe", { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", duration: 0.8, ease: "power3.inOut" })
-            .set("#displacement-wipe", { clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)" });
-        }
       });
+    }
+
+    heroTl.to(flagshipTagline, {
+      opacity: 1,
+      y: 0,
+      duration: 1.5,
+      ease: "power3.out"
+    }, "-=1.2")
+    .to(".flagship-btn", {
+      opacity: 1,
+      duration: 1.2,
+      ease: "power2.out"
+    }, "-=0.8");
+
+    // Living Atmospheric Movement & Parallax Effects
+    window.addEventListener('mousemove', (e) => {
+      if (window.innerWidth > 768) {
+        const x = (e.clientX / window.innerWidth - 0.5) * 50;
+        const y = (e.clientY / window.innerHeight - 0.5) * 50;
+        
+        gsap.to(".hero-luminous-bg", { x: x * 0.2, y: y * 0.2, duration: 2.5, ease: "sine.out" });
+        gsap.to(".hero-title-reveal span", { x: x * 0.1, y: y * 0.1, duration: 1.5, ease: "power2.out" });
+        
+        // Parallax Depth Layers (Hovering Orbs)
+        gsap.to(".layer-1", { x: x * 0.15, y: y * 0.15, duration: 3, ease: "sine.out" }); // Far
+        gsap.to(".layer-2", { x: -x * 0.3, y: -y * 0.3, duration: 2, ease: "sine.out" }); // Mid
+        gsap.to(".layer-3", { x: x * 0.6, y: y * 0.6, duration: 1, ease: "power2.out" }); // Near
+      }
     });
 
-    // 2. Mouse-Reactive Distortion Hero
-    const heroDistort = document.querySelector('.hero-distort');
-    if (heroDistort) {
-      document.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 40;
-        const y = (e.clientY / window.innerHeight - 0.5) * 40;
-        gsap.to(".hero-title", {
-          x: x * 0.5,
-          y: y * 0.5,
-          rotateY: x * 0.2,
-          rotateX: -y * 0.2,
-          duration: 1,
-          ease: "power2.out"
+    // Scroll-Spy for Divisions
+    ScrollTrigger.create({
+      trigger: "#divisions",
+      start: "top center",
+      end: "bottom center",
+      onEnter: () => {
+        document.querySelectorAll('.side-nav-item').forEach(el => el.classList.remove('active'));
+        document.querySelector('.side-nav-item[href*="#divisions"]')?.classList.add('active');
+      },
+      onLeaveBack: () => {
+        document.querySelectorAll('.side-nav-item').forEach(el => el.classList.remove('active'));
+        document.querySelector('.side-nav-item[href="{% url "home" %}"]')?.classList.add('active');
+      }
+    });
+
+    // Liquid Light Wave Transition System
+    const initLiquidReveal = (selector, startOffset = "bottom-=100px", staggerDelay = 0.1) => {
+      gsap.utils.toArray(selector).forEach((el, i) => {
+        // Ensure element can contain the sweep
+        if (window.getComputedStyle(el).position === 'static') {
+            el.style.position = 'relative';
+        }
+        
+        // Add sweep div dynamically
+        const sweep = document.createElement('div');
+        sweep.className = 'liquid-sweep';
+        el.appendChild(sweep);
+
+        // Intentionally start with a gentle blur and invisible
+        gsap.set(el, { opacity: 0, filter: 'blur(10px)', y: 40 });
+        gsap.set(sweep, { opacity: 0.8, x: '-150%', skewX: -25 });
+
+        ScrollTrigger.create({
+          trigger: el,
+          start: `top ${startOffset}`,
+          onEnter: () => {
+             const tl = gsap.timeline({ delay: (i % 3) * staggerDelay });
+             
+             // 1. Materialize actual content while sweeping
+             tl.to(el, {
+                opacity: 1,
+                filter: 'blur(0px)',
+                y: 0,
+                duration: 2.2,
+                ease: "power3.out"
+             }, 0);
+
+             // 2. The Liquid Light Sweep glides across
+             tl.to(sweep, {
+                x: '400%',
+                duration: 2.8,
+                ease: "power2.inOut"
+             }, 0);
+          }
         });
       });
-    }
+    };
 
-    // 3. Magnetic & Tilt Refinements
-    const magneticElements = document.querySelectorAll('.luxury-btn, .division-card, .career-card');
-    magneticElements.forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.1;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.1;
-        gsap.to(btn, { x, y, duration: 0.4, ease: 'power2.out' });
-      });
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.3)' });
-      });
-    });
-
-    // 4. Scroll Reveal with Distortion
-    gsap.utils.toArray('.scroll-reveal, .division-card').forEach(el => {
-      gsap.from(el, {
-        scrollTrigger: { trigger: el, start: "top 90%" },
-        y: 100,
-        opacity: 0,
-        filter: "blur(20px) url(#liquid-filter)",
-        duration: 2,
-        ease: "expo.out"
-      });
-    });
-
-    // 5. Text Scramble Elite
-    const scrambleElements = document.querySelectorAll('.brand-font');
-    scrambleElements.forEach(el => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 95%",
-        onEnter: () => {
-          if (!el.dataset.scrambled) {
-            if (typeof ScrambleText !== 'undefined') {
-              ScrambleText.scramble(el, el.innerText);
-              el.dataset.scrambled = "true";
-            }
-          }
-        }
-      });
-    });
+    // Apply Cinematic Reveals
+    initLiquidReveal('.transition-content', "bottom-=50px", 0);
+    initLiquidReveal('.divisions-header', "bottom-=80px", 0);
+    initLiquidReveal('.division-card-new', "bottom-=120px", 0.15);
   });
 </script>
 {% endblock %}
